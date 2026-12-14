@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../config';
+---
+<Base title="About Hassan Shuman" description="Hassan Shuman, enterprise and AI architect, creator of the Path to AI Native.">
+  <section class="stage-header">
+    <div class="wrap">
+      <p class="eyebrow">About</p>
+      <h1>Hassan Shuman</h1>
+      <p class="lead">Enterprise and AI architect. Creator of the Path to AI Native.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap" style="max-width:820px">
+      <p>
+        I have spent 26 years in enterprise technology, at Computacenter, Accenture, IBM and a global IT
+        consultancy. My work moved from running data centre migrations to designing data centres, then cloud
+        migrations, data architecture and now AI.
+      </p>
+      <p>
+        AI is not new to me. My PhD in biomedical engineering used neural networks to simulate and map the human
+        brain. Today I design AI platforms, agentic systems and the cost and governance models around them, and I
+        still build: the tools on this site are written and maintained by me.
+      </p>
+      <p>
+        I built the Path to AI Native because I kept seeing organisations buy AI before their data, platform, cost
+        controls and ways of working were ready. This site sets out the order that works, with open source tools
+        for each step.
+      </p>
+
+      <h2>Certifications</h2>
+      <ul>
+        <li>AWS Certified Solutions Architect, Professional</li>
+        <li>AWS Machine Learning and AWS AI certifications</li>
+        <li>Microsoft Azure AI, Azure architecture and FinOps certifications</li>
+        <li>University of Michigan AI and Machine Learning Professional Certificate</li>
+      </ul>
+
+      <h2>Education</h2>
+      <ul>
+        <li>PhD, Biomedical Engineering, University of Surrey</li>
+        <li>BSc, Electrical Engineering, University of Sussex</li>
+      </ul>
+
+      <div class="btn-row">
+        <a class="btn" href={SITE.personalSite}>hassanshuman.co.uk</a>
+        <a class="btn btn-outline" href={SITE.linkedin}>LinkedIn</a>
+        <a class="btn btn-outline" href={SITE.github}>GitHub</a>
+      </div>
+    </div>
+  </section>
+</Base>

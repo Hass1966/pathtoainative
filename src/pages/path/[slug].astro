@@ -1,0 +1,72 @@
+---
+import Base from '../../layouts/Base.astro';
+import { STAGES, type Stage } from '../../data/stages';
+import { TOOLS } from '../../data/tools';
+
+export function getStaticPaths() {
+  return STAGES.map((s) => ({ params: { slug: s.slug }, props: { stage: s } }));
+}
+const { stage } = Astro.props as { stage: Stage };
+const idx = STAGES.findIndex((s) => s.slug === stage.slug);
+const prev = STAGES[idx - 1];
+const next = STAGES[idx + 1];
+const tools = TOOLS.filter((t) => t.stage === stage.slug);
+---
+<Base title={`Stage ${stage.number}: ${stage.name}`} description={stage.feelsLike}>
+  <section class="stage-header">
+    <div class="wrap">
+      <p class="stage-number">Stage {stage.number} of {STAGES.length}</p>
+      <h1>{stage.name}</h1>
+      <p class="lead">{stage.feelsLike}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>What good looks like</h3>
+          <ul>{stage.goodLooksLike.map((x) => <li>{x}</li>)}</ul>
+        </div>
+        <div class="card">
+          <h3>Capabilities you need</h3>
+          <ul>{stage.capabilities.map((x) => <li>{x}</li>)}</ul>
+        </div>
+        <div class="card">
+          <h3>Common traps</h3>
+          <ul>{stage.traps.map((x) => <li>{x}</li>)}</ul>
+        </div>
+        <div class="card">
+          <h3>Free downloads for this stage</h3>
+          <ul>{stage.downloads.map((x) => <li>{x}</li>)}</ul>
+          <div class="card-foot"><a href="/downloads/">Go to downloads</a></div>
+        </div>
+      </div>
+
+      <h2>How to move on</h2>
+      <p class="panel">{stage.moveOn}</p>
+
+      {tools.length > 0 && (
+        <>
+          <h2>Tools for this stage</h2>
+          <div class="grid grid-3">
+            {tools.map((t) => (
+              <a class="card-link" href={`/tools/#${t.slug}`}>
+                <div class="card">
+                  {t.status === 'coming' ? <span class="tag soon">Coming soon</span> : <span class="tag">Open source</span>}
+                  <h3 style="margin-top:0.8rem">{t.name}</h3>
+                  <p>{t.summary}</p>
+                </div>
+              </a>
+            ))}
+          </div>
+        </>
+      )}
+
+      <div class="pager">
+        {prev ? <a href={`/path/${prev.slug}/`}>Previous: {prev.name}</a> : <span />}
+        {next ? <a href={`/path/${next.slug}/`}>Next: {next.name}</a> : <a href="/self-check/">Take the self check</a>}
+      </div>
+    </div>
+  </section>
+</Base>

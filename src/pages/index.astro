@@ -1,0 +1,95 @@
+---
+import Base from '../layouts/Base.astro';
+import { STAGES } from '../data/stages';
+import { TOOLS } from '../data/tools';
+import { SITE } from '../config';
+const featured = TOOLS.filter((t) => t.status === 'live').slice(0, 3);
+---
+<Base>
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Open framework and open source tools</p>
+      <h1>The Path to AI Native</h1>
+      <p class="lead">
+        Most organisations are using AI. Very few are built around it. This is an open, practical map of the
+        journey from first experiments to an AI native organisation, with free tools to help you take each step.
+      </p>
+      <p class="byline">Created by {SITE.author}, {SITE.authorRole}.</p>
+      <div class="btn-row">
+        <a class="btn" href="/self-check/">Where are we on the path?</a>
+        <a class="btn btn-outline" href="/tools/">Browse the tools</a>
+      </div>
+
+      <ol class="path-map" aria-label="The five stages">
+        {STAGES.map((s) => (
+          <li>
+            <a href={`/path/${s.slug}/`}>
+              <span class="path-dot">{s.number}</span>
+              <span>
+                <span class="path-name">{s.name}</span>
+                <span class="path-line">{s.oneLine}</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>Two ways in</h2>
+      <div class="grid grid-2">
+        <div class="card door">
+          <p class="eyebrow">For builders</p>
+          <h3>Do it yourself</h3>
+          <p>
+            Every tool here is open source. Clone it, deploy it in your own cloud and tailor it. The docs,
+            reference architectures and deployment guides are all free.
+          </p>
+          <div class="card-foot"><a class="btn" href={SITE.github}>Go to GitHub</a></div>
+        </div>
+        <div class="card door leaders">
+          <p class="eyebrow">For leaders</p>
+          <h3>Get help with this</h3>
+          <p>
+            Like what you see but lack the time or the team to make it real? Talk to Hassan about tailoring and
+            deploying these tools for your organisation.
+          </p>
+          <div class="card-foot"><a class="btn btn-outline" href="/contact/">Talk to Hassan</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-soft">
+    <div class="wrap">
+      <h2>Open source tools</h2>
+      <p class="lead">Working software for each step, not another slide deck.</p>
+      <div class="grid grid-3">
+        {featured.map((t) => (
+          <a class="card-link" href={`/tools/#${t.slug}`}>
+            <div class="card">
+              <span class="tag">Stage: {STAGES.find((s) => s.slug === t.stage)?.name}</span>
+              <h3 style="margin-top:0.8rem">{t.name}</h3>
+              <p>{t.summary}</p>
+            </div>
+          </a>
+        ))}
+      </div>
+      <div class="btn-row"><a class="btn btn-outline" href="/tools/">See all tools</a></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>Why this exists</h2>
+      <p class="lead">
+        After 26 years designing data centres, cloud platforms, data estates and now AI, I kept seeing the same
+        pattern. Companies buy AI tools before their data, platform, cost controls and ways of working are ready.
+        The Path to AI Native sets out the order that works, and gives you working tools for each step.
+      </p>
+      <p><a href="/about/">More about Hassan</a></p>
+    </div>
+  </section>
+</Base>

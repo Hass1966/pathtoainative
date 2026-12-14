@@ -1,0 +1,75 @@
+---
+import '../styles/global.css';
+import { SITE, NAV } from '../config';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const { title, description = SITE.tagline } = Astro.props;
+const fullTitle = title ? `${title} | ${SITE.name}` : `${SITE.name} by ${SITE.author}`;
+const path = Astro.url.pathname;
+const year = new Date().getFullYear();
+---
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={SITE.author} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={new URL(path, SITE.url).toString()} />
+    <link rel="canonical" href={new URL(path, SITE.url).toString()} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="28" height="28"><circle cx="6" cy="24" r="3"/><circle cx="16" cy="16" r="3"/><circle cx="26" cy="8" r="3"/><path d="M6 24 L16 16 L26 8" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+          </span>
+          <span>
+            <span class="brand-name">The Path to AI Native</span>
+            <span class="brand-by">by {SITE.author}</span>
+          </span>
+        </a>
+        <nav class="nav" aria-label="Main">
+          {NAV.map((item) => (
+            <a href={item.href} class={path.startsWith(item.href) ? 'active' : ''}>{item.label}</a>
+          ))}
+          <a href="/contact/" class="btn btn-small">Talk to Hassan</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <div>
+          <p class="footer-title">The Path to AI Native by {SITE.author}</p>
+          <p class="muted">
+            Code under <a href={`${SITE.repo}/blob/main/LICENSE`}>Apache 2.0</a>. Guides, slides and templates under{" "}
+            <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>: reuse freely, with credit.
+          </p>
+          <p class="muted small">
+            The views, frameworks and tools on this site are my own and are not affiliated with any employer.
+          </p>
+        </div>
+        <div class="footer-links">
+          <a href={SITE.personalSite}>hassanshuman.co.uk</a>
+          <a href={SITE.linkedin}>LinkedIn</a>
+          <a href={SITE.github}>GitHub</a>
+          <span class="muted small">&copy; {year} {SITE.author}</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

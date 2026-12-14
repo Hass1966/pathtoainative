@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import { STAGES } from '../data/stages';
+import { SITE } from '../config';
+---
+<Base title="One page poster" description="The Path to AI Native on one page.">
+  <div class="wrap no-print" style="margin-top:2rem">
+    <p class="muted">Print this page or save it as a PDF from your browser (File, Print, Save as PDF).</p>
+  </div>
+  <article class="poster">
+    <p class="eyebrow">The Path to AI Native</p>
+    <h1 style="font-size:2rem">Five stages from curious to AI native</h1>
+    {STAGES.map((s) => (
+      <div class="poster-stage">
+        <div>
+          <p class="stage-number" style="margin:0">Stage {s.number}</p>
+          <h3>{s.name}</h3>
+        </div>
+        <div>
+          <p style="margin-bottom:0.4rem">{s.feelsLike}</p>
+          <p class="small" style="margin:0"><strong>Next step:</strong> {s.moveOn}</p>
+        </div>
+      </div>
+    ))}
+    <p class="small muted" style="margin-top:1.5rem">
+      The Path to AI Native by {SITE.author}. pathtoainative.com. Licensed under CC BY 4.0.
+    </p>
+  </article>
+</Base>

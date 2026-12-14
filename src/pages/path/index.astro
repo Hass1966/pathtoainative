@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import { STAGES } from '../../data/stages';
+---
+<Base title="The Path" description="The five stages of the journey to an AI native organisation.">
+  <section class="stage-header">
+    <div class="wrap">
+      <p class="eyebrow">The Path</p>
+      <h1>Five stages from curious to AI native</h1>
+      <p class="lead">
+        Every organisation moves through the same stages, at its own pace. Find where you are today, then use the
+        guide for that stage to plan the next step.
+      </p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap grid grid-2">
+      {STAGES.map((s) => (
+        <a class="card-link" href={`/path/${s.slug}/`}>
+          <div class="card">
+            <span class="stage-number">Stage {s.number}</span>
+            <h3>{s.name}</h3>
+            <p>{s.feelsLike}</p>
+            <p class="muted small"><strong>Next step:</strong> {s.moveOn}</p>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+</Base>

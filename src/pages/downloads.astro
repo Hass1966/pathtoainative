@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+
+const downloads = [
+  { name: 'The Path to AI Native: one page poster', stage: 'All stages', type: 'PDF', href: '/poster/', live: true },
+  { name: 'Executive briefing deck', stage: 'Assisted', type: 'Editable slides', live: false },
+  { name: 'AI use case prioritisation workbook', stage: 'Curious', type: 'Spreadsheet', live: false },
+  { name: 'Acceptable use policy template', stage: 'Curious', type: 'Document', live: false },
+  { name: 'AI token cost calculator', stage: 'Assisted', type: 'Spreadsheet', live: false },
+  { name: 'Vendor due diligence checklist', stage: 'Assisted', type: 'Document', live: false },
+  { name: 'RAG evaluation checklist', stage: 'Augmented', type: 'Document', live: false },
+  { name: 'Reference architecture diagrams (AWS, Azure, GCP)', stage: 'Augmented', type: 'draw.io', live: false },
+  { name: 'Business case template', stage: 'Augmented', type: 'Spreadsheet', live: false },
+  { name: 'Agent risk and access checklist', stage: 'Orchestrated', type: 'Document', live: false },
+  { name: 'Human in the loop design patterns', stage: 'Orchestrated', type: 'Guide', live: false },
+  { name: 'AI operating model canvas', stage: 'AI Native', type: 'PDF', live: false },
+  { name: '90 day roadmap template', stage: 'AI Native', type: 'Spreadsheet', live: false },
+];
+---
+<Base title="Downloads" description="Free slides, templates and checklists for every stage of the Path to AI Native.">
+  <section class="stage-header">
+    <div class="wrap">
+      <p class="eyebrow">Downloads</p>
+      <h1>Free slides, templates and checklists</h1>
+      <p class="lead">
+        Everything here is free under CC BY 4.0. Use it, adapt it and share it inside your organisation, with
+        credit to "The Path to AI Native by Hassan Shuman".
+      </p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap grid grid-3">
+      {downloads.map((d) => (
+        <div class="card">
+          <div>
+            {d.live ? <span class="tag">Available</span> : <span class="tag soon">Coming soon</span>}
+            {' '}<span class="tag navy">{d.stage}</span>
+          </div>
+          <h3 style="margin-top:0.8rem">{d.name}</h3>
+          <p class="muted small">{d.type}</p>
+          {d.live && d.href && <div class="card-foot"><a class="btn btn-small" href={d.href}>Open</a></div>}
+        </div>
+      ))}
+    </div>
+  </section>
+</Base>

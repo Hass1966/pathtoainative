@@ -1,0 +1,54 @@
+---
+import Base from '../../layouts/Base.astro';
+import { BLOCKS, type Block } from '../../data/blocks';
+import { STAGES } from '../../data/stages';
+import { TOOLS } from '../../data/tools';
+
+export function getStaticPaths() {
+  return BLOCKS.map((b) => ({ params: { slug: b.slug }, props: { block: b } }));
+}
+const { block } = Astro.props as { block: Block };
+const stage = STAGES.find((s) => s.slug === block.firstNeeded);
+const tools = TOOLS.filter((t) => t.block === block.slug);
+---
+<Base title={block.name} description={block.summary}>
+  <section class="stage-header">
+    <div class="wrap">
+      <p class="eyebrow">Building block</p>
+      <h1>{block.name}</h1>
+      <p class="lead">{block.summary}</p>
+      {stage && <p>First needed at <a href={`/path/${stage.slug}/`}>Stage {stage.number}: {stage.name}</a></p>}
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>What it covers</h3>
+          <ul>{block.covers.map((x) => <li>{x}</li>)}</ul>
+        </div>
+        <div class="card">
+          <h3>Reference architecture on AWS</h3>
+          <ul>{block.architecture.map((x) => <li>{x}</li>)}</ul>
+          <p class="muted small">Full deployment diagram, plus Azure and GCP variants, coming soon.</p>
+        </div>
+      </div>
+      {tools.length > 0 && (
+        <>
+          <h2>Tools that implement this block</h2>
+          <div class="grid grid-3">
+            {tools.map((t) => (
+              <a class="card-link" href={`/tools/#${t.slug}`}>
+                <div class="card">
+                  <h3>{t.name}</h3>
+                  <p>{t.summary}</p>
+                </div>
+              </a>
+            ))}
+          </div>
+        </>
+      )}
+      <div class="pager"><a href="/building-blocks/">All building blocks</a></div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import { BLOCKS } from '../../data/blocks';
+import { STAGES } from '../../data/stages';
+---
+<Base title="Building blocks" description="The six building blocks that sit under every stage of the Path to AI Native.">
+  <section class="stage-header">
+    <div class="wrap">
+      <p class="eyebrow">Building blocks</p>
+      <h1>Six blocks under every stage</h1>
+      <p class="lead">
+        Each block has a plain English summary, an AWS style reference architecture and the open source tool that
+        brings it to life. Azure and GCP variants follow.
+      </p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap grid grid-3">
+      {BLOCKS.map((b) => (
+        <a class="card-link" href={`/building-blocks/${b.slug}/`}>
+          <div class="card">
+            <span class="tag navy">First needed: {STAGES.find((s) => s.slug === b.firstNeeded)?.name}</span>
+            <h3 style="margin-top:0.8rem">{b.name}</h3>
+            <p>{b.summary}</p>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+</Base>

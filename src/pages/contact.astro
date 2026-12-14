@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../config';
+---
+<Base title="Talk to Hassan" description="Get in touch with Hassan Shuman about the Path to AI Native.">
+  <section class="stage-header">
+    <div class="wrap">
+      <p class="eyebrow">Contact</p>
+      <h1>Talk to Hassan</h1>
+      <p class="lead">
+        Questions about the framework, ideas for a tool, or want to compare notes on your own path to AI native?
+        I would like to hear from you.
+      </p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap grid grid-2" style="max-width:820px">
+      <div class="card">
+        <h3>LinkedIn</h3>
+        <p>The quickest way to reach me. Send a connection request or a message.</p>
+        <div class="card-foot"><a class="btn" href={SITE.linkedin}>Message on LinkedIn</a></div>
+      </div>
+      {SITE.email ? (
+        <div class="card">
+          <h3>Email</h3>
+          <p>For anything longer.</p>
+          <div class="card-foot"><a class="btn btn-outline" href={`mailto:${SITE.email}`}>{SITE.email}</a></div>
+        </div>
+      ) : (
+        <div class="card">
+          <h3>GitHub</h3>
+          <p>Found a bug or want a feature in one of the tools? Open an issue on its repository.</p>
+          <div class="card-foot"><a class="btn btn-outline" href={SITE.github}>Go to GitHub</a></div>
+        </div>
+      )}
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,42 @@
+---
+import Base from '../../layouts/Base.astro';
+import { TOOLS } from '../../data/tools';
+import { STAGES } from '../../data/stages';
+import { BLOCKS } from '../../data/blocks';
+---
+<Base title="Tools" description="Open source tools for every stage of the Path to AI Native.">
+  <section class="stage-header">
+    <div class="wrap">
+      <p class="eyebrow">Tools</p>
+      <h1>Open source tools for every step</h1>
+      <p class="lead">
+        Every tool is free and open source under Apache 2.0, built on synthetic data with no client code. Deploy it
+        yourself, or talk to Hassan about tailoring it for your organisation.
+      </p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap grid grid-2">
+      {TOOLS.map((t) => (
+        <div class="card" id={t.slug}>
+          <div>
+            {t.status === 'coming' ? <span class="tag soon">Coming soon</span> : <span class="tag">Open source</span>}
+            {' '}
+            <span class="tag navy">Stage: {STAGES.find((s) => s.slug === t.stage)?.name}</span>
+          </div>
+          <h3 style="margin-top:0.8rem">{t.name}</h3>
+          <p>{t.summary}</p>
+          <ul>{t.features.map((f) => <li>{f}</li>)}</ul>
+          <p class="muted small">
+            Building block: <a href={`/building-blocks/${t.block}/`}>{BLOCKS.find((b) => b.slug === t.block)?.name}</a>
+          </p>
+          <div class="card-foot">
+            {t.link && <a class="btn btn-small" href={t.link}>Try it</a>}
+            {t.repo && <a class="btn btn-small btn-outline" href={t.repo}>Do it yourself (GitHub)</a>}
+            <a href="/contact/">Get help with this</a>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+</Base>
