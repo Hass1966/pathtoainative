@@ -8,10 +8,9 @@ export const SITE = {
   personalSite: 'https://hassanshuman.co.uk',
   github: 'https://github.com/Hass1966',
   repo: 'https://github.com/Hass1966/pathtoainative',
-  // TODO: replace with your LinkedIn profile URL
-  linkedin: 'https://www.linkedin.com/in/',
-  // TODO: add a contact email address if you want one shown (leave empty to hide)
-  email: '',
+  linkedin: 'https://www.linkedin.com/in/hassan-shuman',
+  // Leave empty to hide the email card on the contact page.
+  email: 'hass.shuman@gmail.com',
 };
 
 export const NAV = [
